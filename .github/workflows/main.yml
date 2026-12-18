@@ -1,28 +1,30 @@
 name: ATHLETE AI iPhone Build
-
 on:
 workflow_dispatch:
 push:
 branches:
-- main
-
+main
 jobs:
 build:
 runs-on: macos-15
-
 steps:
-- name: Checkout project
+name: Checkout project
 uses: actions/checkout@v4
-
-- name: Check Xcode
+name: Check Xcode
 run: xcodebuild -version
-
-- name: Build iPhone application
+name: Check project files
+run: |
+echo "Checking repository files..."
+ls -la
+if [ ! -f "build_unsigned_ipa.sh" ]; then
+echo "ERROR: build_unsigned_ipa.sh is missing."
+exit 1
+fi
+name: Build iPhone application
 run: |
 chmod +x ./build_unsigned_ipa.sh
 ./build_unsigned_ipa.sh
-
-- name: Save IPA
+name: Save IPA
 uses: actions/upload-artifact@v4
 with:
 name: ATHLETE-AI-iPhone
