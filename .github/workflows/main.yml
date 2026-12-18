@@ -1,22 +1,28 @@
 name: ATHLETE AI iPhone Build
+
 on:
 workflow_dispatch:
 push:
 branches:
-main
+- main
+
 jobs:
 build:
 runs-on: macos-15
+
 steps:
-name: Projekt letöltése
+- name: Checkout project
 uses: actions/checkout@v4
-name: Xcode ellenőrzése
+
+- name: Check Xcode
 run: xcodebuild -version
-name: iPhone alkalmazás fordítása
+
+- name: Build iPhone application
 run: |
-chmod +x build_unsigned_ipa.sh
+chmod +x ./build_unsigned_ipa.sh
 ./build_unsigned_ipa.sh
-name: IPA mentése
+
+- name: Save IPA
 uses: actions/upload-artifact@v4
 with:
 name: ATHLETE-AI-iPhone
