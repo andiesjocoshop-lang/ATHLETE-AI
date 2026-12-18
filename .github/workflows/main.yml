@@ -1,0 +1,24 @@
+name: ATHLETE AI iPhone Build
+on:
+workflow_dispatch:
+push:
+branches:
+main
+jobs:
+build:
+runs-on: macos-15
+steps:
+name: Projekt letöltése
+uses: actions/checkout@v4
+name: Xcode ellenőrzése
+run: xcodebuild -version
+name: iPhone alkalmazás fordítása
+run: |
+chmod +x build_unsigned_ipa.sh
+./build_unsigned_ipa.sh
+name: IPA mentése
+uses: actions/upload-artifact@v4
+with:
+name: ATHLETE-AI-iPhone
+path: build/ATHLETE_AI_unsigned.ipa
+if-no-files-found: error
